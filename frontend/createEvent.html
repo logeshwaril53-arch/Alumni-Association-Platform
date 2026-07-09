@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Event</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f4f4;
+}
+
+.container{
+    width:500px;
+    margin:40px auto;
+    background:#fff;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 0 10px gray;
+}
+
+h2{
+    text-align:center;
+}
+
+input,
+textarea{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+    box-sizing:border-box;
+}
+
+button{
+    padding:10px 20px;
+    margin-top:10px;
+    cursor:pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2 id="pageTitle">Create Event</h2>
+
+<input
+type="text"
+id="title"
+placeholder="Event Name">
+
+<input
+type="text"
+id="location"
+placeholder="Location">
+
+<input
+type="date"
+id="date">
+
+<input
+type="time"
+id="time">
+
+<input
+type="text"
+id="conductedFor"
+placeholder="Conducted For">
+
+<textarea
+id="purpose"
+placeholder="Purpose"></textarea>
+
+<button onclick="saveEvent()">Save Event</button>
+
+<button onclick="window.location.href='events.html'">
+Back
+</button>
+
+</div>
+
+<script>
+
+const params = new URLSearchParams(window.location.search);
+const eventId = params.get("id");
+
+// ================= LOAD EVENT =================
+
+if(eventId){
+
+    document.getElementById("pageTitle").innerText="Edit Event";
+
+    fetch("http://localhost:5000/events/"+eventId)
+
+    .then(res=>res.json())
+
+    .then(event=>{
+
+        document.getElementById("title").value=event.title;
+        document.getElementById("location").value=event.location;
+
+        const d=new Date(event.event_date);
+
+        document.getElementById("date").value=
+        d.toISOString().split("T")[0];
+
+        if(event.event_time){
+            document.getElementById("time").value=
+            event.event_time.substring(0,5);
+        }
+
+        document.getElementById("purpose").value=
+        event.description;
+
+    });
+
+}
+
+// ================= SAVE EVENT =================
+
+async function saveEvent(){
+
+    const title=document.getElementById("title").value;
+    const location=document.getElementById("location").value;
+    const date=document.getElementById("date").value;
+    const time=document.getElementById("time").value;
+    const conductedFor=document.getElementById("conductedFor").value;
+    const purpose=document.getElementById("purpose").value;
+
+    if(
+        title=="" ||
+        location=="" ||
+        date=="" ||
+        time=="" ||
+        conductedFor=="" ||
+        purpose==""
+    ){
+        alert("All fields required");
+        return;
+    }
+
+    const eventData={
+
+        title:title,
+        description:purpose,
+        event_date:date,
+        event_time:time,
+        location:location
+
+    };
+
+    let url="http://localhost:5000/events";
+    let method="POST";
+
+    if(eventId){
+
+        url="http://localhost:5000/events/"+eventId;
+        method="PUT";
+
+    }
+
+    try{
+
+        const response=await fetch(url,{
+
+            method:method,
+
+            headers:{
+                "Content-Type":"application/json"
+            },
+
+            body:JSON.stringify(eventData)
+
+        });
+
+        const result=await response.json();
+
+        alert(result.message);
+
+        if(response.ok){
+
+            window.location.href="events.html";
+
+        }
+
+    }
+
+    catch(error){
+
+        console.log(error);
+
+        alert("Cannot connect to server.");
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>

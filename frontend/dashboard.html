@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alumni Dashboard</title>
+
+    <style>
+        body{
+            margin:0;
+            font-family:Arial, sans-serif;
+            background:#f4f4f4;
+        }
+
+        .header{
+            background:#0d6efd;
+            color:white;
+            padding:20px;
+            text-align:center;
+        }
+
+        .container{
+            width:400px;
+            margin:50px auto;
+            background:white;
+            padding:30px;
+            border-radius:10px;
+            box-shadow:0 0 10px gray;
+            text-align:center;
+        }
+
+        h2{
+            margin-bottom:30px;
+        }
+
+        button{
+            width:250px;
+            padding:15px;
+            margin:15px;
+            font-size:18px;
+            border:none;
+            border-radius:8px;
+            cursor:pointer;
+            background:#0d6efd;
+            color:white;
+        }
+
+        button:hover{
+            background:#084298;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="header">
+    <h1>Alumni Association Dashboard</h1>
+</div>
+
+<div class="container">
+
+    <h2>Welcome</h2>
+
+    <button onclick="location.href='profile.html'">
+        👤 Profile
+    </button>
+
+    <br>
+
+    <button onclick="location.href='eventsMenu.html'">
+        📅 Events
+    </button>
+
+    <br>
+
+    <button onclick="logout()">
+        🚪 Logout
+    </button>
+
+</div>
+
+<script>
+
+function logout(){
+
+    localStorage.removeItem("token");
+
+    alert("Logged out successfully!");
+
+    window.location.href="login.html";
+
+}
+
+</script>
+
+</body>
+</html>
